@@ -9,7 +9,7 @@
 <meta name="description" content="Robotics MS student at the University of Michigan. Robot design, controls and applied AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#141b2d; --bg2:#1b2540; --ink:#e9edf6; --mute:#9aa6c2; --line:#2c3a5e;
@@ -84,26 +84,34 @@ footer{padding:5.5rem 0 4rem}
 .links a{color:var(--accent);text-underline-offset:.25em}
 @media(max-width:34rem){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.8rem}nav div{gap:.9rem}}
 body.pv{--bg:#222b39;--bg2:#2c3849;--ink:#e8edf4;--mute:#9aa8bb;--line:#3b4b61;--accent:#9db8d9;--cool:#b9c9e3}
-.pbar{display:flex;justify-content:space-between;align-items:center;max-width:64rem;margin:0 auto;padding:1.2rem 1.5rem}
-.pbar a{color:var(--mute);text-decoration:none}.pbar a:hover{color:var(--accent)}.pbar b{font:700 1rem var(--display)}
-.pwrap{max-width:64rem;margin:0 auto;padding:1.5rem 1.5rem 5rem}
-.stripe{height:6px;width:5rem;border-radius:9px;background:var(--accent);margin-bottom:1.5rem}
-.kicker{color:var(--mute);font-size:.95rem}
-.pwrap h1{font:700 clamp(2rem,6vw,3.2rem)/1.1 var(--display);letter-spacing:-.02em;margin:.4rem 0 1rem}
-.pwrap h2{margin:3rem 0 1rem;font-size:1.4rem}
-.pwrap .lead{font-size:1.2rem;margin-top:1.4rem}
-.pwrap ul{padding-left:1.1rem;display:grid;gap:.5rem}
-.gal{columns:3 16rem;column-gap:1rem}
-.pwrap .lead,.pwrap ul{max-width:46rem}
-.gal figure,.gal .ph{break-inside:avoid;margin:0 0 1rem}
-.ph{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:.75rem;display:grid;place-items:center;color:var(--mute);font-size:.9rem;background:var(--bg2)}
-.gal img,.gal video{width:100%;border-radius:.75rem;display:block}.gal figcaption{color:var(--mute);font-size:.9rem;margin-top:.4rem}
-.pwrap .rel{list-style:none;padding:0}.rel a{color:var(--accent);text-underline-offset:.25em}.rel span{color:var(--mute);font-size:.9rem}
+.mono{font:500 .72rem/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.pbar{display:flex;justify-content:space-between;align-items:center;max-width:64rem;margin:0 auto;padding:1.4rem clamp(1.25rem,4vw,2.5rem)}
+.pbar a{color:var(--mute);text-decoration:none}.pbar a:hover{color:var(--ink)}.pbar b{font:700 1rem var(--display)}
+.pwrap{max-width:64rem;margin:0 auto;padding:2.5rem clamp(1.25rem,4vw,2.5rem) 6rem}
+.pwrap h1{font:700 clamp(2.2rem,6.5vw,4rem)/1.05 var(--display);letter-spacing:-.03em;margin:.7rem 0 0;max-width:20ch}
+.pwrap h2{font:700 1.45rem var(--display);margin:2.8rem 0 1rem}
+.pwrap .lead{font-size:1.3rem;line-height:1.55;max-width:40rem}
+.pl{margin-top:1.6rem}
+.pg{display:grid;gap:2.2rem;margin-top:3rem}
+.aside dl{display:grid;grid-template-columns:1fr;gap:1.3rem;max-width:none}
+.aside dd{margin:.3rem 0 0;color:var(--ink)}
+.aside .rel a{display:block;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:.15rem 0;width:max-content;max-width:100%}
+.aside .rel a:hover{color:var(--accent);border-color:var(--accent)}
+.note{list-style:none;padding:0;display:grid;gap:.9rem;max-width:40rem}
+.note li{position:relative;padding-left:1.7rem}.note li:before{content:"–";position:absolute;left:0;color:var(--accent)}
+.gal{columns:2 16rem;column-gap:1.5rem}
+.gal figure,.gal .ph{break-inside:avoid;margin:0 0 1.75rem}
+.gal img,.gal video{width:100%;display:block;border-radius:3px}
+.gal figcaption{font-size:.9rem;color:var(--mute);margin-top:.55rem}
+.gal figcaption b{margin-right:.5rem}
+.ph{aspect-ratio:4/3;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:.9rem}
 @media(min-width:56rem){
  #pm{height:clamp(30rem,72vh,44rem)}
  .mp{grid-template-columns:minmax(0,1fr) 19rem;gap:2.5rem;align-items:start}
  #panel{position:sticky;top:2rem;margin-top:0}
  .ab{grid-template-columns:1fr 1fr;gap:4rem}
+ .pg{grid-template-columns:13rem minmax(0,1fr);gap:4.5rem}
+ .aside{position:sticky;top:2rem;align-self:start}
  .pbar{padding-left:2.5rem;padding-right:2.5rem}
 }
 #veil{position:fixed;inset:0;background:#222b39;opacity:0;pointer-events:none;transition:opacity .45s ease;z-index:50}
@@ -295,14 +303,15 @@ var O=["MOMO is a social robot tutor I'm building as an HRI research project. Th
 var MEDIA={"momo": [{"src": "images/momo-1.jpg", "cap": "MOMO, the robot tutor"}], "voronoi-optimization": [{"src": "images/voronoi-optimization-1.jpg", "cap": "A printed lattice sample under compression on the testing machine"}, {"src": "images/voronoi-optimization-2.jpg", "cap": "A printed Voronoi sample"}, {"src": "images/voronoi-optimization-3.jpg", "cap": "A printed test specimen"}, {"src": "images/voronoi-optimization-4.jpg", "cap": "Specimen set up for a compression test"}, {"src": "images/voronoi-optimization-5.jpg", "cap": "A larger print with its tree supports still attached"}], "robot-arm": [{"src": "images/robot-arm-1.jpg", "cap": "The assembled 6-DOF arm, wired up to the Arduino"}, {"src": "images/robot-arm-2.jpg", "cap": "Mid-build: base, gears and gripper parts on the bench"}], "soft-gripper": [{"src": "images/soft-gripper-1.jpg", "cap": "Sketch of the bellows geometry"}, {"src": "images/soft-gripper-2.jpg", "cap": "A printed gripper part during post-processing"}, {"src": "images/soft-gripper-3.jpg", "cap": "COMSOL parameter setup and optimization results"}, {"src": "images/soft-gripper-4.jpg", "cap": "von Mises stress plot of the structure in COMSOL"}], "robot-dog": [{"src": "images/robot-dog-1.jpg", "cap": "Working out the leg kinematics on the whiteboard"}, {"src": "images/robot-dog-2.jpg", "cap": "The prototype, with the Arduino code on screen"}, {"src": "images/robot-dog-3.jpg", "cap": "The 3D-printed prototype"}, {"src": "images/robot-dog-4.jpg", "cap": "Testing a single leg"}, {"src": "images/robot-dog-5.jpg", "cap": "The OnShape CAD model"}], "mini-projects": [{"src": "images/mini-projects-1.jpg", "cap": "Pick-and-place robot: a wooden arm on a wheeled chassis, with an Arduino as the brain"}, {"src": "images/mini-projects-2.jpg", "cap": "Front view, with the distance sensor under the arm"}], "photography": []};
 /* PHOTOGRAPHY: add photos inside the PG list further down (each group has a title h, a line t, and photos p). */
 var home=document.getElementById('home'),pv=document.getElementById('proj'),sy=0,TT='Naveen Kumar · Robotics';
-function media(k){var m=typeof k==='string'?(MEDIA[k]||[]):k;if(!m.length)return'<div class="ph">Photos and videos coming soon</div><div class="ph">Photos and videos coming soon</div>';
- return m.map(function(x){var c=x.cap||'';return /\.(mp4|webm)$/i.test(x.src)?'<figure><video controls preload="metadata" src="'+x.src+'"></video><figcaption>'+c+'</figcaption></figure>':'<figure><a href="'+x.src+'" target="_blank" rel="noopener"><img loading="lazy" src="'+x.src+'" alt="'+c+'"></a><figcaption>'+c+'</figcaption></figure>'}).join('')}
-function page(i){var p=P[i],rel='';
- P.forEach(function(o,j){if(j===i)return;var sh=p.g.filter(function(x){return o.g.indexOf(x)>-1});if(sh.length)rel+='<li><a href="'+U[j]+'">'+o.t+'</a> <span>shares '+sh.join(' · ')+'</span></li>'});
- pv.innerHTML='<header class="pbar"><a href="#work">← All projects</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">'+p.d+'</p><h1>'+p.t+'</h1><div class="tags">'+p.g.map(function(x){return'<i>'+x+'</i>'}).join('')+'</div><p class="lead">'+O[i]+'</p><h2>Highlights</h2><ul>'+p.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><h2>Gallery</h2><div class="gal">'+media(U[i].slice(1))+'</div><h2>Connected projects</h2><ul class="rel">'+rel+'</ul></main>'}
-var PG=[{"h": "Astrophotography", "t": "The night sky, with nothing but my phone.", "p": [{"src": "images/photo-astro-1.jpg", "cap": "Stars overhead"}]}, {"h": "Skies and sunsets", "t": "Golden hour, and the colors that show up when the sun goes down.", "p": [{"src": "images/photo-sky-1.jpg", "cap": "Dusk behind the rooftops"}, {"src": "images/photo-sky-2.jpg", "cap": "Sunset on the beach, with a plane crossing the sky"}, {"src": "images/photo-sky-3.jpg", "cap": "The sky on fire"}, {"src": "images/photo-sky-4.jpg", "cap": "Blue hour meets golden light, palms in silhouette"}]}, {"h": "Nature", "t": "Light through leaves, flowers, and hills in the haze.", "p": [{"src": "images/photo-nature-1.jpg", "cap": "Hazy hills through the branches"}, {"src": "images/photo-nature-2.jpg", "cap": "Backlit leaves, hills out of focus"}, {"src": "images/photo-nature-3.jpg", "cap": "Pink flowers"}, {"src": "images/photo-nature-4.jpg", "cap": "Small purple flowers among bright leaves"}, {"src": "images/photo-nature-5.jpg", "cap": "Sunset glowing through a leaf"}]}];
+function media(k,fig){var m=typeof k==='string'?(MEDIA[k]||[]):k;if(!m.length)return'<div class="ph">Photos and videos coming soon</div>';
+ return m.map(function(x,n){var c=x.cap||'',l=fig?'<b class="mono">Fig. '+(n+1)+'</b>':'';
+  return /\.(mp4|webm)$/i.test(x.src)?'<figure><video controls preload="metadata" src="'+x.src+'"></video><figcaption>'+l+c+'</figcaption></figure>':'<figure><a href="'+x.src+'" target="_blank" rel="noopener"><img loading="lazy" src="'+x.src+'" alt="'+c+'"></a><figcaption>'+l+c+'</figcaption></figure>'}).join('')}
+function page(i){var p=P[i],pr=p.d.split(' · '),rel='';
+ P.forEach(function(o,j){if(j===i)return;if(p.g.some(function(x){return o.g.indexOf(x)>-1}))rel+='<a href="'+U[j]+'">'+o.n.join(' ')+'</a>'});
+ pv.innerHTML='<header class="pbar"><a href="#work">← Back to the map</a><b>NK</b></header><main class="pwrap"><p class="mono">'+(pr[1]||'Project')+'</p><h1>'+p.t+'</h1><div class="pg"><aside class="aside"><dl><div><dt class="mono">When</dt><dd>'+pr[0]+'</dd></div><div><dt class="mono">Built with</dt><dd>'+p.g.join(', ')+'</dd></div>'+(rel?'<div><dt class="mono">See also</dt><dd class="rel">'+rel+'</dd></div>':'')+'</dl></aside><div><p class="lead">'+O[i]+'</p><h2>What I did</h2><ul class="note">'+p.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><h2>Pictures</h2><div class="gal">'+media(U[i].slice(1),true)+'</div></div></div></main>'}
+var PG=[{"h": "Astrophotography", "t": "The night sky, shot entirely on my phone.", "p": [{"src": "images/photo-astro-1.jpg", "cap": "Stars overhead, shot on my phone"}, {"src": "images/photo-astro-2.jpg", "cap": "Star trails, shot on my phone"}, {"src": "images/photo-astro-3.jpg", "cap": "Palm trees against a sky full of stars, shot on my phone"}, {"src": "images/photo-astro-4.jpg", "cap": "Stars over a night beach, shot on my phone"}, {"src": "images/photo-astro-5.jpg", "cap": "Stars in the night sky, shot on my phone"}]}, {"h": "Skies and sunsets", "t": "Golden hour, and the colors that show up when the sun goes down.", "p": [{"src": "images/photo-sky-1.jpg", "cap": "Dusk behind the rooftops"}, {"src": "images/photo-sky-2.jpg", "cap": "Sunset on the beach, with a plane crossing the sky"}, {"src": "images/photo-sky-3.jpg", "cap": "The sky on fire"}, {"src": "images/photo-sky-4.jpg", "cap": "Blue hour meets golden light, palms in silhouette"}, {"src": "images/photo-sky-5.jpg", "cap": "The sun breaking through the clouds over the sea"}, {"src": "images/photo-sky-6.jpg", "cap": "Low sun and surf at the shoreline"}]}, {"h": "Trees and landscapes", "t": "Hills, forests, and the small details in them.", "p": [{"src": "images/photo-nature-1.jpg", "cap": "Hazy hills through the branches"}, {"src": "images/photo-land-1.jpg", "cap": "A rainbow over green hills and the water"}, {"src": "images/photo-nature-2.jpg", "cap": "Backlit leaves, hills out of focus"}, {"src": "images/photo-land-2.jpg", "cap": "Pine cones in a forest, light dissolving into bokeh"}, {"src": "images/photo-land-3.jpg", "cap": "Pine cones on a branch"}, {"src": "images/photo-land-4.jpg", "cap": "Mushrooms on a tree stump"}, {"src": "images/photo-land-5.jpg", "cap": "Green branches up close"}, {"src": "images/photo-nature-5.jpg", "cap": "Sunset glowing through a leaf"}]}, {"h": "Flowers", "t": "Mostly shot up close, in whatever light there was.", "p": [{"src": "images/photo-nature-3.jpg", "cap": "Pink flowers"}, {"src": "images/photo-nature-4.jpg", "cap": "Small purple flowers among bright leaves"}, {"src": "images/photo-flower-1.jpg", "cap": "Hydrangea in low light"}, {"src": "images/photo-flower-2.jpg", "cap": "A white calla lily"}, {"src": "images/photo-flower-3.jpg", "cap": "Daisies in the dark"}]}, {"h": "A few others", "t": "Things that did not fit anywhere else.", "p": [{"src": "images/photo-other-1.jpg", "cap": "Barrels in a brick cellar"}]}];
 function photo(){var g=PG.map(function(x){return'<h2>'+x.h+'</h2><p class="pt">'+x.t+'</p><div class="gal">'+media(x.p)+'</div>'}).join('');
- pv.innerHTML='<header class="pbar"><a href="#hobbies">← Back</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">Hobby</p><h1>Photography</h1><p class="lead">One of my favorite hobbies. I love photography, especially nature and astrophotography, and I try to do it with as little equipment as possible, mostly just my phone.</p>'+g+'</main>'}
+ pv.innerHTML='<header class="pbar"><a href="#hobbies">← Back</a><b>NK</b></header><main class="pwrap"><p class="mono">Hobby</p><h1>Photography</h1><p class="lead pl">One of my favorite hobbies. I love photography, especially nature and astrophotography, and I try to do it with as little equipment as possible, mostly just my phone.</p>'+g+'</main>'}
 function route(){var h=location.hash.slice(1),i=U.indexOf('#'+h),b=document.body;veil.classList.remove('on');
  var ph=h==='photography';if(i>-1||ph){if(!b.classList.contains('pv'))sy=scrollY;if(ph)photo();else page(i);b.classList.add('pv');home.hidden=true;pv.hidden=false;scrollTo(0,0);document.title=(ph?'Photography':P[i].t)+' · Naveen Kumar'}
  else{var was=b.classList.contains('pv');b.classList.remove('pv');pv.hidden=true;home.hidden=false;document.title=TT;go=-1;dispatchEvent(new Event('resize'));
