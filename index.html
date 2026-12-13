@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naveen Kumar Kumaravel · Robotics</title>
 <meta name="description" content="Robotics MS student at the University of Michigan. Compliant mechanisms, soft robotics, human-robot interaction and learning-based design optimization.">
@@ -21,7 +23,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
 
 /* top bar */
 nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:linear-gradient(var(--bg),transparent)}
@@ -48,8 +50,12 @@ p+p{margin-top:1rem}
 
 /* projects map */
 .sub{color:var(--mute);margin:-.8rem 0 1.2rem}
-.map{margin:0 -1.5rem}
-#pm{display:block;width:100%;height:min(88vw,34rem);min-height:27rem;cursor:pointer;touch-action:pan-y}
+.map{margin:0}
+.mp{display:grid;gap:1.6rem}
+.ab{display:grid;gap:3rem}
+section p,.sub{max-width:42rem}
+dl{max-width:46rem}
+#pm{display:block;width:100%;height:clamp(30rem,150vw,44rem);cursor:pointer;touch-action:pan-y}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
 .chips a{font:500 .88rem var(--body);color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:.3rem .85rem}
 #panel p{margin-top:.6rem;color:#cfd6e8}
@@ -75,20 +81,33 @@ footer{padding:5.5rem 0 4rem}
 .links a{color:var(--accent);text-underline-offset:.25em}
 @media(max-width:34rem){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.8rem}nav div{gap:.9rem}}
 body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;--accent:#6fe3c1;--cool:#9fd6ff}
-.pbar{display:flex;justify-content:space-between;align-items:center;max-width:46rem;margin:0 auto;padding:1.2rem 1.5rem}
+.pbar{display:flex;justify-content:space-between;align-items:center;max-width:64rem;margin:0 auto;padding:1.2rem 1.5rem}
 .pbar a{color:var(--mute);text-decoration:none}.pbar a:hover{color:var(--accent)}.pbar b{font:700 1rem var(--display)}
-.pwrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.5rem 5rem}
+.pwrap{max-width:64rem;margin:0 auto;padding:1.5rem 1.5rem 5rem}
 .stripe{height:6px;width:5rem;border-radius:9px;background:var(--accent);margin-bottom:1.5rem}
 .kicker{color:var(--mute);font-size:.95rem}
 .pwrap h1{font:700 clamp(2rem,6vw,3.2rem)/1.1 var(--display);letter-spacing:-.02em;margin:.4rem 0 1rem}
 .pwrap h2{margin:3rem 0 1rem;font-size:1.4rem}
 .pwrap .lead{font-size:1.2rem;margin-top:1.4rem}
 .pwrap ul{padding-left:1.1rem;display:grid;gap:.5rem}
-.gal{columns:2 15rem;column-gap:1rem}
+.gal{columns:3 16rem;column-gap:1rem}
+.pwrap .lead,.pwrap ul{max-width:46rem}
 .gal figure,.gal .ph{break-inside:avoid;margin:0 0 1rem}
 .ph{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:.75rem;display:grid;place-items:center;color:var(--mute);font-size:.9rem;background:var(--bg2)}
 .gal img,.gal video{width:100%;border-radius:.75rem;display:block}.gal figcaption{color:var(--mute);font-size:.9rem;margin-top:.4rem}
 .pwrap .rel{list-style:none;padding:0}.rel a{color:var(--accent);text-underline-offset:.25em}.rel span{color:var(--mute);font-size:.9rem}
+@media(min-width:56rem){
+ #pm{height:clamp(30rem,72vh,44rem)}
+ .mp{grid-template-columns:minmax(0,1fr) 19rem;gap:2.5rem;align-items:start}
+ #panel{position:sticky;top:2rem;margin-top:0}
+ .ab{grid-template-columns:1fr 1fr;gap:4rem}
+ .pbar{padding-left:2.5rem;padding-right:2.5rem}
+}
+#veil{position:fixed;inset:0;background:#0d2626;opacity:0;pointer-events:none;transition:opacity .45s ease;z-index:50}
+#veil.on{opacity:1}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#proj:not([hidden]),#home:not([hidden]){animation:fin .5s ease both}
+@media(prefers-reduced-motion:reduce){#proj,#home{animation:none!important}#veil{transition:none}}
 </style>
 </head>
 <body>
@@ -113,25 +132,24 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
   <section id="work">
     <h2>Projects</h2>
     <p class="sub">Every cell is a project, and the live ones grow. Hover to swell a cell, click to open its project page. The lines join projects that share a skill.</p>
-    <div class="map"><canvas id="pm" role="img" aria-label="Interactive Voronoi map of my projects"></canvas></div>
-    <div class="chips" id="chips"></div>
-    <div id="panel" aria-live="polite"></div>
+    <div class="mp"><div><div class="map"><canvas id="pm" role="img" aria-label="Interactive Voronoi map of my projects"></canvas></div><div class="chips" id="chips"></div></div><div id="panel" aria-live="polite"></div></div>
   </section>
 
   <section id="about">
+    <div class="ab"><div>
     <h2>About</h2>
     <p>Hi, I'm Naveen. I'm from India. I did my undergrad in Coimbatore before moving to Ann Arbor, and right now I'm doing my master's in robotics at the University of Michigan. I'm still learning to cope with Michigan winters (oh my God, it's bad).</p>
     <p>I love robots and I like problem solving. I have a great foundation in mechanical engineering, and now I'm pivoting toward the other side of robotics: controls and applied AI. Most of my time goes into learning about these topics, and into doing mini projects and building them.</p>
 
-    <h2 id="hobbies" style="margin-top:3rem">Hobbies</h2>
+    </div><div>
+    <h2 id="hobbies">Hobbies</h2>
     <ul class="fun">
-      <li><b>Chess.</b> I'm trying to get better at it. If you want a game, <a href="mailto:k.naveenkumar2004@gmail.com?subject=Chess%3F" style="color:var(--accent)">hit me up</a>, and go easy on me.</li>
+      <li><b>Chess.</b> I'm trying to get better at it. If you want a game, hit me up, and go easy on me.</li>
       <li><b>Books.</b> I like to read: self-help, some fiction, and sci-fi.</li>
       <li><b>Video games.</b> A handful of them, played just for fun.</li>
       <li><b>Music.</b> A lot of it. There's almost always something playing.</li>
       <li><b>Photography.</b> One of my greatest hobbies. I love shooting stars and time-lapses (astrophotography, I guess), with as little equipment as possible. <a href="#photography" style="color:var(--accent)">See my photos →</a></li>
-    </ul>
-
+    </ul></div></div>
     <h2 style="margin-top:3rem">Background</h2>
     <dl>
       <dt>From</dt><dd>India</dd>
@@ -146,56 +164,43 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
 <footer id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p class="mute">Always happy to talk robots, research, or collaborations.</p>
+    <p class="mute">Always happy to talk robots, research, or collaborations. Find me on LinkedIn and send a message.</p>
     <div class="links">
-      <a href="mailto:k.naveenkumar2004@gmail.com">k.naveenkumar2004@gmail.com</a>
       <a href="https://www.linkedin.com/in/naveen-k-16441b287" rel="noopener">LinkedIn</a>
       <a href="https://github.com/Naveen15-4" rel="noopener">GitHub</a>
     </div>
+    <p class="mute" style="margin-top:2.5rem;font-size:.9rem">© 2026 Naveen Kumar Kumaravel</p>
   </div>
 </footer>
 
 </div>
 <div id="proj" hidden></div>
+<div id="veil"></div>
 
 <script>
 (function(){
-  var c=document.getElementById('vor'),x=c.getContext('2d');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var S=9,W,H,cols,rows,seeds=[],mouse={x:-999,y:-999,on:false},ids;
-  function size(){
-    var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
-    c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);
-    W=r.width;H=r.height;cols=Math.ceil(W/S);rows=Math.ceil(H/S);ids=new Int16Array(cols*rows);
-    var n=Math.round(W*H/16000);seeds=[];
-    for(var i=0;i<n;i++)seeds.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:.15+Math.random()*.25});
-  }
-  function draw(){
-    var pts=seeds.slice();if(mouse.on)pts.push({x:mouse.x,y:mouse.y});
-    var m=pts.length-1;
-    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
-      var px=i*S,py=j*S,b=1e12,k=0;
-      for(var p=0;p<pts.length;p++){var dx=pts[p].x-px,dy=pts[p].y-py,dd=dx*dx+dy*dy;if(dd<b){b=dd;k=p}}
-      ids[j*cols+i]=k;
-    }
-    x.clearRect(0,0,W,H);
-    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
-      var k=ids[j*cols+i],e=false;
-      if(i<cols-1&&ids[j*cols+i+1]!==k)e=true;
-      if(j<rows-1&&ids[(j+1)*cols+i]!==k)e=true;
-      if(e){x.fillStyle=(mouse.on&&k===m)?'rgba(240,179,90,.9)':'rgba(111,155,255,.28)';x.fillRect(i*S,j*S,2,2)}
-    }
-    x.fillStyle='rgba(111,155,255,.8)';
-    seeds.forEach(function(s){x.fillRect(s.x-1.5,s.y-1.5,3,3)});
-  }
-  function tick(){
-    seeds.forEach(function(s){s.x+=Math.cos(s.a)*s.s;s.y+=Math.sin(s.a)*s.s;
-      if(s.x<0||s.x>W)s.a=Math.PI-s.a;if(s.y<0||s.y>H)s.a=-s.a});
-    draw();requestAnimationFrame(tick);
-  }
-  addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=mouse.y>=0&&mouse.y<=r.height;if(reduce)draw()});
-  addEventListener('resize',function(){size();draw()});
-  size();draw();if(!reduce)tick();
+var c=document.getElementById('vor'),x=c.getContext('2d'),S=9,W=0,H=0,cols=0,rows=0,ids,seeds=[],m={x:-999,y:-999,on:false},vis=true,sk=0;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;
+ var re=!seeds.length||Math.abs(r.width-W)>2;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
+ cols=Math.ceil(W/S);rows=Math.ceil(H/S);ids=new Uint8Array(cols*rows);
+ if(re){var n=Math.min(48,Math.round(W*H/22000));seeds=[];for(var i=0;i<n;i++)seeds.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:.12+Math.random()*.2})}}
+function frame(){requestAnimationFrame(frame);if(!vis||!W)return;if(sk^=1)return;
+ if(!reduce)seeds.forEach(function(s){s.x+=Math.cos(s.a)*s.s*2;s.y+=Math.sin(s.a)*s.s*2;if(s.x<0||s.x>W)s.a=Math.PI-s.a;if(s.y<0||s.y>H)s.a=-s.a});
+ var P=seeds.slice();if(m.on)P.push({x:m.x,y:m.y});var n=P.length,me=m.on?n-1:-1;
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var px=i*S,py=j*S,b=1e12,k=0;
+  for(var p=0;p<n;p++){var dx=P[p].x-px,dy=P[p].y-py,d=dx*dx+dy*dy;if(d<b){b=d;k=p}}ids[j*cols+i]=k}
+ x.clearRect(0,0,W,H);
+ x.beginPath();var mine=[];
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var o=j*cols+i,k=ids[o];
+  if((i<cols-1&&ids[o+1]!==k)||(j<rows-1&&ids[o+cols]!==k)){if(k===me)mine.push(i*S,j*S);else x.rect(i*S,j*S,2,2)}}
+ x.fillStyle='rgba(111,155,255,.2)';x.fill();
+ if(mine.length){x.beginPath();for(var q=0;q<mine.length;q+=2)x.rect(mine[q],mine[q+1],2,2);x.fillStyle='rgba(240,179,90,.7)';x.fill()}
+ x.fillStyle='rgba(111,155,255,.5)';seeds.forEach(function(s){x.fillRect(s.x-1.5,s.y-1.5,3,3)})}
+addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;m.on=m.y>=0&&m.y<=r.height});
+addEventListener('resize',size);
+new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(c);
+size();requestAnimationFrame(frame);
 })();
 </script>
 <script>
@@ -223,46 +228,54 @@ A.forEach(function(s,i){s.gr=0;s.i=i});
 var L=[];
 for(var i=0;i<N;i++)for(var j=i+1;j<N;j++){var sh=P[i].g.filter(function(k){return P[j].g.indexOf(k)>-1});if(sh.length)L.push({a:i,b:j,s:sh})}
 
-var cv=document.getElementById('pm'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
-var sk=0,K=1,W,H,w,h,img,ids,go=-1,sel=0,hov=-1,t=0,vis=true,mx=-1,my=-1;
+var cv=document.getElementById('pm'),cx=cv.getContext('2d');
+var W=0,H=0,go=-1,sel=0,hov=-1,t=0,vis=true,pt=false;
+var PORT=[[.27,.11],[.72,.2],[.72,.45],[.27,.4],[.3,.68],[.72,.72],[.5,.91]];
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
- if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
- K=Math.max(1,Math.sqrt(W*H/420000));w=Math.ceil(W/K);h=Math.ceil(H/K);off.width=w;off.height=h;img=ox.createImageData(w,h);ids=new Uint8Array(w*h)}
-function place(){A.forEach(function(s,k){var f=reduce?0:1;
- s.px=s.x*W+Math.sin(t*.0005*(1+k*.11)+k*2)*9*f;s.py=s.y*H+Math.cos(t*.0004*(1+k*.13)+k)*9*f;
- var tg=k<N?(k===go?480:(k===sel?60:0)+(k===hov?30:0)):0;s.gr+=(tg-s.gr)*(go>-1?.14:.09);s.rr=s.r+s.gr})}
-function at(x,y){var b=1e9,k=0;A.forEach(function(s,n){var dx=s.px-x,dy=s.py-y,d=Math.sqrt(dx*dx+dy*dy)-s.rr;if(d<b){b=d;k=n}});return k<N?k:-1}
-function frame(ts){requestAnimationFrame(frame);if(!vis||!W)return;if(W*H>260000&&(sk^=1))return;t=reduce?0:ts;place();
- var n=A.length,xs=A.map(function(s){return s.px}),ys=A.map(function(s){return s.py}),rs=A.map(function(s){return s.rr});
- for(var j=0;j<h;j++)for(var i=0;i<w;i++){var px=i*K,py=j*K,b=1e9,k=0;
-  for(var p=0;p<n;p++){var dx=xs[p]-px,dy=ys[p]-py,d=Math.sqrt(dx*dx+dy*dy)-rs[p];if(d<b){b=d;k=p}}ids[j*w+i]=k}
- var D=img.data,act=hov>-1?hov:sel;
- for(var j=0;j<h;j++)for(var i=0;i<w;i++){var o=j*w+i,k=ids[o],s=A[k],e=(i<w-1&&ids[o+1]!==k)||(j<h-1&&ids[o+w]!==k),q=o*4,c=s.c,al=0;
-  if(e){c=k<N?[235,240,252]:[111,155,255];al=k<N?(k===act?230:110):55}
-  else if(k<N){al=k===sel?95:(k===hov?70:38)}
-  D[q]=c[0];D[q+1]=c[1];D[q+2]=c[2];D[q+3]=al}
- ox.putImageData(img,0,0);cx.clearRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,W,H);
+function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height}
+function place(){var D=W*.3,q=Math.min(1,W/760);pt=W<H*.85||W<560;
+ A.forEach(function(s,k){var f=reduce?0:1,b=pt&&k<N?PORT[k]:[s.x,s.y];
+  s.px=b[0]*W+Math.sin(t*.0005*(1+k*.11)+k*2)*9*f;s.py=b[1]*H+Math.cos(t*.0004*(1+k*.13)+k)*9*f;
+  var tg=k<N?(k===go?1400:(k===sel?60:0)+(k===hov?30:0)):0;s.gr+=(tg-s.gr)*(go>-1?.14:.09);
+  s.w=2*D*(s.r+s.gr)*q})}
+function at(x,y){var b=1e18,k=0;A.forEach(function(s,n){var d=(x-s.px)*(x-s.px)+(y-s.py)*(y-s.py)-s.w;if(d<b){b=d;k=n}});return k<N?k:-1}
+function clip(p,a,b,c){var o=[],n=p.length;for(var i=0;i<n;i+=2){var x1=p[i],y1=p[i+1],x2=p[(i+2)%n],y2=p[(i+3)%n],d1=a*x1+b*y1+c,d2=a*x2+b*y2+c;
+ if(d1<=0)o.push(x1,y1);if((d1<=0)!==(d2<=0)){var k=d1/(d1-d2);o.push(x1+(x2-x1)*k,y1+(y2-y1)*k)}}return o}
+function cen(p){var s=0,X=0,Y=0,n=p.length;for(var i=0;i<n;i+=2){var x1=p[i],y1=p[i+1],x2=p[(i+2)%n],y2=p[(i+3)%n],f=x1*y2-x2*y1;s+=f;X+=(x1+x2)*f;Y+=(y1+y2)*f}
+ return Math.abs(s)<1e-3?null:[X/(3*s),Y/(3*s),Math.abs(s)/2]}
+function trace(p){cx.beginPath();cx.moveTo(p[0],p[1]);for(var j=2;j<p.length;j+=2)cx.lineTo(p[j],p[j+1]);cx.closePath()}
+function frame(ts){requestAnimationFrame(frame);if(!vis||!W)return;t=reduce?0:ts;place();
+ var n=A.length,PL=[],i,j,act=hov>-1?hov:sel;
+ for(i=0;i<n;i++){var p=[0,0,W,0,W,H,0,H],a=A[i];
+  for(j=0;j<n&&p.length>5;j++){if(j===i)continue;var o=A[j];p=clip(p,2*(o.px-a.px),2*(o.py-a.py),a.px*a.px+a.py*a.py-o.px*o.px-o.py*o.py-a.w+o.w)}
+  PL.push(p);var c=p.length>5?cen(p):null;a.cx=c?c[0]:a.px;a.cy=c?c[1]:a.py;a.ar=c?c[2]:0}
+ cx.clearRect(0,0,W,H);cx.lineJoin='round';
+ for(i=0;i<n;i++){var p=PL[i];if(p.length<6)continue;var a=A[i];trace(p);
+  if(i<N){cx.fillStyle='rgba('+a.c+','+(i===sel?.37:(i===hov?.27:.15))+')';cx.fill();cx.strokeStyle='rgba(235,240,252,.4)'}
+  else cx.strokeStyle='rgba(111,155,255,.25)';
+  cx.lineWidth=1;cx.stroke()}
+ if(PL[act]&&PL[act].length>5){trace(PL[act]);cx.strokeStyle='rgba(240,179,90,.95)';cx.lineWidth=2;cx.stroke()}
  cx.font='500 11px "DM Sans",sans-serif';cx.textAlign='center';cx.textBaseline='middle';
- L.forEach(function(l){var a=P[l.a],b=P[l.b],on=l.a===act||l.b===act;
+ L.forEach(function(l){var a=P[l.a],b=P[l.b],on=l.a===act||l.b===act;if(a.ar<400||b.ar<400)return;
   cx.strokeStyle=on?'rgba(240,179,90,.85)':'rgba(154,166,194,.22)';cx.lineWidth=on?1.4:1;cx.setLineDash([4,5]);
-  cx.beginPath();cx.moveTo(a.px,a.py);cx.lineTo(b.px,b.py);cx.stroke();cx.setLineDash([]);
-  if(on){var tx=l.s.join(' · '),mx2=(a.px+b.px)/2,my2=(a.py+b.py)/2,tw=cx.measureText(tx).width+14;
+  cx.beginPath();cx.moveTo(a.cx,a.cy);cx.lineTo(b.cx,b.cy);cx.stroke();cx.setLineDash([]);
+  if(on){var tx=l.s.join(' · '),mx2=(a.cx+b.cx)/2,my2=(a.cy+b.cy)/2,tw=cx.measureText(tx).width+14;
    cx.fillStyle='rgba(20,27,45,.92)';cx.fillRect(mx2-tw/2,my2-10,tw,20);cx.fillStyle='#f0b35a';cx.fillText(tx,mx2,my2)}});
  var fs=W<520?12:15;
- P.forEach(function(s,k){cx.fillStyle='#fff';cx.beginPath();cx.arc(s.px,s.py,3.5,0,6.3);cx.fill();
+ P.forEach(function(s){if(s.ar<600)return;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.cx,s.cy,3.5,0,6.3);cx.fill();
   cx.font='700 '+fs+'px "Bricolage Grotesque",sans-serif';cx.fillStyle='#fff';
-  s.n.forEach(function(ln,m){cx.fillText(ln,s.px,s.py+fs+4+m*(fs+2))})})}
+  s.n.forEach(function(ln,m){cx.fillText(ln,s.cx,s.cy+fs+4+m*(fs+2))})})}
 var U=["#momo", "#voronoi-optimization", "#soft-gripper", "#robot-arm", "#trajectory-planning", "#robot-dog", "#mini-projects"],SM=["MOMO is a social robot tutor I'm building as an HRI research project.", "My final year project asks where the seeds of a Voronoi structure should go to absorb the most energy.", "A research project on a compliant soft gripper driven by internal bellows, designed and optimized to raise tip force.", "A personal project to drive a 6-DOF robotic arm from the keyboard.", "A course project on moving a robotic arm smoothly.", "A personal project to build a quadruped robot from scratch.", "A growing collection of smaller course and personal projects."];
 function show(i){sel=i;var p=P[i];
  document.getElementById('panel').innerHTML='<h3>'+p.t+'</h3><time>'+p.d+'</time><p>'+SM[i]+'</p><a class="open" href="'+U[i]+'">Open project →</a><div class="tags">'+p.g.map(function(x){return'<i>'+x+'</i>'}).join('')+'</div>'}
-function enter(i){if(go>-1)return;go=i;show(i);if(reduce)location.href=U[i];else setTimeout(function(){location.href=U[i]},480)}
+var veil=document.getElementById('veil');
+function enter(i){if(go>-1)return;go=i;show(i);if(reduce)location.href=U[i];else{setTimeout(function(){veil.classList.add('on')},180);setTimeout(function(){location.href=U[i]},640)}}
 var ch=document.getElementById('chips');
 P.forEach(function(p,i){var b=document.createElement('a');b.href=U[i];b.textContent=p.n.join(' ');b.onmouseenter=function(){show(i)};ch.appendChild(b)});
 cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();hov=at(e.clientX-r.left,e.clientY-r.top);if(hov>-1&&hov!==sel)show(hov)});
 cv.addEventListener('pointerleave',function(){hov=-1});
 cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect(),i=at(e.clientX-r.left,e.clientY-r.top);if(i>-1)enter(i)});
-addEventListener('pageshow',function(){go=-1});
+addEventListener('pageshow',function(){go=-1;veil.classList.remove('on')});
 new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(cv);
 addEventListener('resize',size);size();show(0);requestAnimationFrame(frame);
 var O=["MOMO is a social robot tutor I'm building as an HRI research project. The goal is to explore how embodied AI can support student learning through interactive, conversational instruction: you talk to the robot, and it answers out loud with expressive behaviors.", "My final year project asks where the seeds of a Voronoi structure should go to absorb the most energy. An automated pipeline generates and simulates structures to measure energy absorption, and a Graph Neural Network combined with Reinforcement Learning keeps moving the seed locations toward better designs.", "A research project on a compliant soft gripper driven by internal bellows, designed and optimized to raise tip force. I used parametric modelling and FEM simulations in COMSOL to see how force travels through the structure and how it deforms.", "A personal project to drive a 6-DOF robotic arm from the keyboard. A Python to Arduino interface built on PyFirmata sends the joint commands, and the arm can record a sequence of motions and play it back.", "A course project on moving a robotic arm smoothly. I implemented polynomial trajectories in MATLAB with Peter Corke's Robotics Toolbox, then compared two optimization algorithms for generating optimal paths.", "A personal project to build a quadruped robot from scratch. I designed the prototype in OnShape, fabricated it with 3D printing, and wrote the Arduino control system with inverse kinematics so each leg moves deterministically.", "A collection of smaller course and personal projects that don't need a full page of their own. Photos and short write-ups will be added here."];
@@ -277,7 +290,7 @@ function page(i){var p=P[i],rel='';
  P.forEach(function(o,j){if(j===i)return;var sh=p.g.filter(function(x){return o.g.indexOf(x)>-1});if(sh.length)rel+='<li><a href="'+U[j]+'">'+o.t+'</a> <span>shares '+sh.join(' · ')+'</span></li>'});
  pv.innerHTML='<header class="pbar"><a href="#work">← All projects</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">'+p.d+'</p><h1>'+p.t+'</h1><div class="tags">'+p.g.map(function(x){return'<i>'+x+'</i>'}).join('')+'</div><p class="lead">'+O[i]+'</p><h2>Highlights</h2><ul>'+p.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><h2>Gallery</h2><div class="gal">'+media(U[i].slice(1))+'</div><h2>Connected projects</h2><ul class="rel">'+rel+'</ul></main>'}
 function photo(){pv.innerHTML='<header class="pbar"><a href="#hobbies">← Back</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">Hobby</p><h1>Photography</h1><p class="lead">Stars, time-lapses and whatever else catches my eye, shot with as little equipment as I can get away with.</p><h2>Photos</h2><div class="gal">'+media('photography')+'</div></main>'}
-function route(){var h=location.hash.slice(1),i=U.indexOf('#'+h),b=document.body;
+function route(){var h=location.hash.slice(1),i=U.indexOf('#'+h),b=document.body;veil.classList.remove('on');
  var ph=h==='photography';if(i>-1||ph){if(!b.classList.contains('pv'))sy=scrollY;if(ph)photo();else page(i);b.classList.add('pv');home.hidden=true;pv.hidden=false;scrollTo(0,0);document.title=(ph?'Photography':P[i].t)+' · Naveen Kumar Kumaravel'}
  else{var was=b.classList.contains('pv');b.classList.remove('pv');pv.hidden=true;home.hidden=false;document.title=TT;go=-1;dispatchEvent(new Event('resize'));
   var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else if(was)scrollTo(0,sy)}}
