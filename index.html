@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naveen Kumar Kumaravel · Robotics</title>
-<meta name="description" content="Robotics MS student at the University of Michigan. Compliant mechanisms, soft robotics, human-robot interaction and learning-based design optimization.">
+<title>Naveen Kumar · Robotics</title>
+<meta name="description" content="Robotics MS student at the University of Michigan. Robot design, controls and applied AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
@@ -34,7 +34,10 @@ nav a:hover{color:var(--accent)}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 12vh;overflow:hidden}
-#vor{position:absolute;inset:0;width:100%;height:100%}
+#vor{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#home{position:relative;z-index:1}
+body.pv #vor{display:none}
+.pt{color:var(--mute);margin:-.4rem 0 1.1rem;max-width:42rem}
 .hero .wrap{position:relative;pointer-events:none}
 .hero a{pointer-events:auto}
 h1{font:700 clamp(2.6rem,9vw,5.6rem)/1 var(--display);letter-spacing:-.03em}
@@ -80,7 +83,7 @@ footer{padding:5.5rem 0 4rem}
 .links{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1rem}
 .links a{color:var(--accent);text-underline-offset:.25em}
 @media(max-width:34rem){dl{grid-template-columns:1fr;gap:.2rem}dd{margin-bottom:.8rem}nav div{gap:.9rem}}
-body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;--accent:#6fe3c1;--cool:#9fd6ff}
+body.pv{--bg:#222b39;--bg2:#2c3849;--ink:#e8edf4;--mute:#9aa8bb;--line:#3b4b61;--accent:#9db8d9;--cool:#b9c9e3}
 .pbar{display:flex;justify-content:space-between;align-items:center;max-width:64rem;margin:0 auto;padding:1.2rem 1.5rem}
 .pbar a{color:var(--mute);text-decoration:none}.pbar a:hover{color:var(--accent)}.pbar b{font:700 1rem var(--display)}
 .pwrap{max-width:64rem;margin:0 auto;padding:1.5rem 1.5rem 5rem}
@@ -103,7 +106,7 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
  .ab{grid-template-columns:1fr 1fr;gap:4rem}
  .pbar{padding-left:2.5rem;padding-right:2.5rem}
 }
-#veil{position:fixed;inset:0;background:#0d2626;opacity:0;pointer-events:none;transition:opacity .45s ease;z-index:50}
+#veil{position:fixed;inset:0;background:#222b39;opacity:0;pointer-events:none;transition:opacity .45s ease;z-index:50}
 #veil.on{opacity:1}
 @keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #proj:not([hidden]),#home:not([hidden]){animation:fin .5s ease both}
@@ -111,6 +114,7 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
 </style>
 </head>
 <body>
+<canvas id="vor" aria-hidden="true"></canvas>
 <div id="home">
 
 <nav>
@@ -119,22 +123,23 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
 </nav>
 
 <header class="hero">
-  <canvas id="vor" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h1>Naveen Kumar Kumaravel</h1>
-    <p class="ta" lang="ta">(நவீன் குமார் குமரவேல்)</p>
-    <p class="lede">Robotics MS student at the University of Michigan. I design <b>compliant mechanisms</b> and <b>soft robots</b>, and I'm building robots people can talk to.</p>
+    <div class="wrap">
+    <h1>Naveen Kumar</h1>
+    <p class="ta" lang="ta">(நவீன் குமார்)</p>
+    <p class="lede"><b>Robotics MS student</b> at the University of Michigan. I like designing robots, my interests are in controls and applied AI, and I enjoy solving problems and using robots to solve real-world ones.</p>
     <p class="hint">Move your cursor: you're a seed in a Voronoi diagram, the structure behind my final year project.</p>
   </div>
 </header>
 
 <main class="wrap">
+  <!-- ===== PROJECTS: edit text below ===== -->
   <section id="work">
     <h2>Projects</h2>
     <p class="sub">Every cell is a project, and the live ones grow. Hover to swell a cell, click to open its project page. The lines join projects that share a skill.</p>
     <div class="mp"><div><div class="map"><canvas id="pm" role="img" aria-label="Interactive Voronoi map of my projects"></canvas></div><div class="chips" id="chips"></div></div><div id="panel" aria-live="polite"></div></div>
   </section>
 
+  <!-- ===== ABOUT, HOBBIES, BACKGROUND: edit text below ===== -->
   <section id="about">
     <div class="ab"><div>
     <h2>About</h2>
@@ -148,7 +153,7 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
       <li><b>Books.</b> I like to read: self-help, some fiction, and sci-fi.</li>
       <li><b>Video games.</b> A handful of them, played just for fun.</li>
       <li><b>Music.</b> A lot of it. There's almost always something playing.</li>
-      <li><b>Photography.</b> One of my greatest hobbies. I love shooting stars and time-lapses (astrophotography, I guess), with as little equipment as possible. <a href="#photography" style="color:var(--accent)">See my photos →</a></li>
+      <li><b>Photography.</b> One of my favorite hobbies. I love photography, especially nature and astrophotography, and I try to do it with as little equipment as possible, mostly just my phone. <a href="#photography" style="color:var(--accent)">See my photos →</a></li>
     </ul></div></div>
     <h2 style="margin-top:3rem">Background</h2>
     <dl>
@@ -169,7 +174,7 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
       <a href="https://www.linkedin.com/in/naveen-k-16441b287" rel="noopener">LinkedIn</a>
       <a href="https://github.com/Naveen15-4" rel="noopener">GitHub</a>
     </div>
-    <p class="mute" style="margin-top:2.5rem;font-size:.9rem">© 2026 Naveen Kumar Kumaravel</p>
+    <p class="mute" style="margin-top:2.5rem;font-size:.9rem">© 2026 Naveen Kumar</p>
   </div>
 </footer>
 
@@ -179,25 +184,31 @@ body.pv{--bg:#0d2626;--bg2:#143636;--ink:#e7f4f0;--mute:#8fb3ab;--line:#244a47;-
 
 <script>
 (function(){
-var c=document.getElementById('vor'),x=c.getContext('2d'),S=9,W=0,H=0,cols=0,rows=0,ids,seeds=[],m={x:-999,y:-999,on:false},vis=true,sk=0;
+var c=document.getElementById('vor'),x=c.getContext('2d'),S=9,W=0,H=0,cols=0,rows=0,ids,zr,seeds=[],m={x:-999,y:-999,on:false},vis=true,sk=0;
+var wk=document.getElementById('work'),ab=document.getElementById('about');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;
  var re=!seeds.length||Math.abs(r.width-W)>2;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
- cols=Math.ceil(W/S);rows=Math.ceil(H/S);ids=new Uint8Array(cols*rows);
+ S=Math.max(9,Math.round(Math.sqrt(W*H/20000)));cols=Math.ceil(W/S);rows=Math.ceil(H/S);ids=new Uint8Array(cols*rows);zr=new Uint8Array(rows);
  if(re){var n=Math.min(48,Math.round(W*H/22000));seeds=[];for(var i=0;i<n;i++)seeds.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:.12+Math.random()*.2})}}
 function frame(){requestAnimationFrame(frame);if(!vis||!W)return;if(sk^=1)return;
+ /* zones: 1 = top block (stronger), 0 = projects (none), 2 = everything from About down (fainter) */
+ var wT=wk.getBoundingClientRect().top,aT=ab.getBoundingClientRect().top;
+ for(var j=0;j<rows;j++){var py=j*S;zr[j]=py<wT?1:(py<aT?0:2)}
  if(!reduce)seeds.forEach(function(s){s.x+=Math.cos(s.a)*s.s*2;s.y+=Math.sin(s.a)*s.s*2;if(s.x<0||s.x>W)s.a=Math.PI-s.a;if(s.y<0||s.y>H)s.a=-s.a});
  var P=seeds.slice();if(m.on)P.push({x:m.x,y:m.y});var n=P.length,me=m.on?n-1:-1;
- for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var px=i*S,py=j*S,b=1e12,k=0;
-  for(var p=0;p<n;p++){var dx=P[p].x-px,dy=P[p].y-py,d=dx*dx+dy*dy;if(d<b){b=d;k=p}}ids[j*cols+i]=k}
+ for(var j=0;j<rows;j++){if(!zr[j])continue;for(var i=0;i<cols;i++){var px=i*S,py=j*S,b=1e12,k=0;
+  for(var p=0;p<n;p++){var dx=P[p].x-px,dy=P[p].y-py,d=dx*dx+dy*dy;if(d<b){b=d;k=p}}ids[j*cols+i]=k}}
  x.clearRect(0,0,W,H);
- x.beginPath();var mine=[];
- for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var o=j*cols+i,k=ids[o];
-  if((i<cols-1&&ids[o+1]!==k)||(j<rows-1&&ids[o+cols]!==k)){if(k===me)mine.push(i*S,j*S);else x.rect(i*S,j*S,2,2)}}
- x.fillStyle='rgba(111,155,255,.2)';x.fill();
- if(mine.length){x.beginPath();for(var q=0;q<mine.length;q+=2)x.rect(mine[q],mine[q+1],2,2);x.fillStyle='rgba(240,179,90,.7)';x.fill()}
- x.fillStyle='rgba(111,155,255,.5)';seeds.forEach(function(s){x.fillRect(s.x-1.5,s.y-1.5,3,3)})}
-addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;m.on=m.y>=0&&m.y<=r.height});
+ var A=new Path2D(),B=new Path2D(),MA=[],MB=[];
+ for(var j=0;j<rows;j++){var z=zr[j];if(!z)continue;for(var i=0;i<cols;i++){var o=j*cols+i,k=ids[o];
+  if((i<cols-1&&ids[o+1]!==k)||(j<rows-1&&zr[j+1]&&ids[o+cols]!==k)){
+   if(k===me)(z===1?MA:MB).push(i*S,j*S);else(z===1?A:B).rect(i*S,j*S,2,2)}}}
+ x.fillStyle='rgba(111,155,255,.22)';x.fill(A);
+ x.fillStyle='rgba(111,155,255,.1)';x.fill(B);
+ [[MA,.7],[MB,.4]].forEach(function(t){if(t[0].length){x.beginPath();for(var q=0;q<t[0].length;q+=2)x.rect(t[0][q],t[0][q+1],2,2);x.fillStyle='rgba(240,179,90,'+t[1]+')';x.fill()}});
+ seeds.forEach(function(s){if(s.y<wT)x.fillStyle='rgba(111,155,255,.5)';else if(s.y>=aT)x.fillStyle='rgba(111,155,255,.22)';else return;x.fillRect(s.x-1.5,s.y-1.5,3,3)})}
+addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;m.on=true});
 addEventListener('resize',size);
 new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(c);
 size();requestAnimationFrame(frame);
@@ -219,8 +230,8 @@ var P=[
 {n:['Robot','dog'],t:'Quadruped robot dog',d:'Jun – Sep 2024 · Personal',x:.84,y:.72,r:8,c:[150,210,110],g:['Arduino','Kinematics','CAD','3D printing'],
  b:['Designed in OnShape and fabricated with 3D printing.','Arduino control with inverse kinematics for deterministic leg actuation.']}
 
-,{n:['Other','mini projects'],t:'Other mini projects',d:'Various · Course and personal',x:.68,y:.5,r:16,c:[230,120,200],g:['Course projects','Prototyping'],
- b:['A growing collection of smaller course and personal projects.','Photos and short write-ups are on the way.']}
+,{n:['Other','mini projects'],t:'Other mini projects',d:'Various · Course and personal',x:.68,y:.5,r:16,c:[230,120,200],g:['Arduino','Sensors','Actuators'],
+ b:['Pick-and-place robot: detects an object in front of it, picks it up, moves it to a set location and stacks it.','A small wheeled chassis carrying a robotic arm, built from cheap pre-existing wooden parts.','An Arduino is the brain, with a distance sensor for detecting objects.','From my Introduction to Actuators and Sensors course.']}
 ];
 var N=P.length,A=P.slice();
 for(var q=0;q<8;q++)A.push({d:1,x:Math.random(),y:Math.random(),r:0,c:[111,155,255]});
@@ -265,7 +276,7 @@ function frame(ts){requestAnimationFrame(frame);if(!vis||!W)return;t=reduce?0:ts
  P.forEach(function(s){if(s.ar<600)return;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.cx,s.cy,3.5,0,6.3);cx.fill();
   cx.font='700 '+fs+'px "Bricolage Grotesque",sans-serif';cx.fillStyle='#fff';
   s.n.forEach(function(ln,m){cx.fillText(ln,s.cx,s.cy+fs+4+m*(fs+2))})})}
-var U=["#momo", "#voronoi-optimization", "#soft-gripper", "#robot-arm", "#trajectory-planning", "#robot-dog", "#mini-projects"],SM=["MOMO is a social robot tutor I'm building as an HRI research project.", "My final year project asks where the seeds of a Voronoi structure should go to absorb the most energy.", "A research project on a compliant soft gripper driven by internal bellows, designed and optimized to raise tip force.", "A personal project to drive a 6-DOF robotic arm from the keyboard.", "A course project on moving a robotic arm smoothly.", "A personal project to build a quadruped robot from scratch.", "A growing collection of smaller course and personal projects."];
+var U=["#momo", "#voronoi-optimization", "#soft-gripper", "#robot-arm", "#trajectory-planning", "#robot-dog", "#mini-projects"],SM=["MOMO is a social robot tutor I'm building as an HRI research project.", "My final year project asks where the seeds of a Voronoi structure should go to absorb the most energy.", "A research project on a compliant soft gripper driven by internal bellows, designed and optimized to raise tip force.", "A personal project to drive a 6-DOF robotic arm from the keyboard.", "A course project on moving a robotic arm smoothly.", "A personal project to build a quadruped robot from scratch.", "A growing collection of smaller course and personal projects, starting with a pick-and-place robot."];
 function show(i){sel=i;var p=P[i];
  document.getElementById('panel').innerHTML='<h3>'+p.t+'</h3><time>'+p.d+'</time><p>'+SM[i]+'</p><a class="open" href="'+U[i]+'">Open project →</a><div class="tags">'+p.g.map(function(x){return'<i>'+x+'</i>'}).join('')+'</div>'}
 var veil=document.getElementById('veil');
@@ -278,20 +289,22 @@ cv.addEventListener('click',function(e){var r=cv.getBoundingClientRect(),i=at(e.
 addEventListener('pageshow',function(){go=-1;veil.classList.remove('on')});
 new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(cv);
 addEventListener('resize',size);size();show(0);requestAnimationFrame(frame);
-var O=["MOMO is a social robot tutor I'm building as an HRI research project. The goal is to explore how embodied AI can support student learning through interactive, conversational instruction: you talk to the robot, and it answers out loud with expressive behaviors.", "My final year project asks where the seeds of a Voronoi structure should go to absorb the most energy. An automated pipeline generates and simulates structures to measure energy absorption, and a Graph Neural Network combined with Reinforcement Learning keeps moving the seed locations toward better designs.", "A research project on a compliant soft gripper driven by internal bellows, designed and optimized to raise tip force. I used parametric modelling and FEM simulations in COMSOL to see how force travels through the structure and how it deforms.", "A personal project to drive a 6-DOF robotic arm from the keyboard. A Python to Arduino interface built on PyFirmata sends the joint commands, and the arm can record a sequence of motions and play it back.", "A course project on moving a robotic arm smoothly. I implemented polynomial trajectories in MATLAB with Peter Corke's Robotics Toolbox, then compared two optimization algorithms for generating optimal paths.", "A personal project to build a quadruped robot from scratch. I designed the prototype in OnShape, fabricated it with 3D printing, and wrote the Arduino control system with inverse kinematics so each leg moves deterministically.", "A collection of smaller course and personal projects that don't need a full page of their own. Photos and short write-ups will be added here."];
+var O=["MOMO is a social robot tutor I'm building as an HRI research project. The goal is to explore how embodied AI can support student learning through interactive, conversational instruction: you talk to the robot, and it answers out loud with expressive behaviors.", "My final year project asks where the seeds of a Voronoi structure should go to absorb the most energy. An automated pipeline generates and simulates structures to measure energy absorption, and a Graph Neural Network combined with Reinforcement Learning keeps moving the seed locations toward better designs.", "A research project on a compliant soft gripper driven by internal bellows, designed and optimized to raise tip force. I used parametric modelling and FEM simulations in COMSOL to see how force travels through the structure and how it deforms.", "A personal project to drive a 6-DOF robotic arm from the keyboard. A Python to Arduino interface built on PyFirmata sends the joint commands, and the arm can record a sequence of motions and play it back.", "A course project on moving a robotic arm smoothly. I implemented polynomial trajectories in MATLAB with Peter Corke's Robotics Toolbox, then compared two optimization algorithms for generating optimal paths.", "A personal project to build a quadruped robot from scratch. I designed the prototype in OnShape, fabricated it with 3D printing, and wrote the Arduino control system with inverse kinematics so each leg moves deterministically.", "A collection of smaller course and personal projects that don't need a full page of their own. The first is a pick-and-place robot from my Introduction to Actuators and Sensors course: a wooden robotic arm on a small wheeled chassis, run by an Arduino. It's a pretty rough project, and the point was to learn how software and hardware fit together in a small robotics example."];
 /* ADD YOUR PHOTOS/VIDEOS HERE. Example:
    MEDIA['momo']=[{src:'images/momo-demo.jpg',cap:'First prototype'},{src:'images/momo-demo.mp4',cap:'Talking to MOMO'}]; */
-var MEDIA={"momo": [{"src": "images/momo-1.jpg", "cap": "MOMO, the robot tutor"}], "voronoi-optimization": [{"src": "images/voronoi-optimization-1.jpg", "cap": "A printed lattice sample under compression on the testing machine"}, {"src": "images/voronoi-optimization-2.jpg", "cap": "A printed Voronoi sample"}, {"src": "images/voronoi-optimization-3.jpg", "cap": "A printed test specimen"}, {"src": "images/voronoi-optimization-4.jpg", "cap": "Specimen set up for a compression test"}, {"src": "images/voronoi-optimization-5.jpg", "cap": "A larger print with its tree supports still attached"}], "robot-arm": [{"src": "images/robot-arm-1.jpg", "cap": "The assembled 6-DOF arm, wired up to the Arduino"}, {"src": "images/robot-arm-2.jpg", "cap": "Mid-build: base, gears and gripper parts on the bench"}], "soft-gripper": [{"src": "images/soft-gripper-1.jpg", "cap": "Sketch of the bellows geometry"}, {"src": "images/soft-gripper-2.jpg", "cap": "A printed gripper part during post-processing"}, {"src": "images/soft-gripper-3.jpg", "cap": "COMSOL parameter setup and optimization results"}, {"src": "images/soft-gripper-4.jpg", "cap": "von Mises stress plot of the structure in COMSOL"}], "robot-dog": [{"src": "images/robot-dog-1.jpg", "cap": "Working out the leg kinematics on the whiteboard"}, {"src": "images/robot-dog-2.jpg", "cap": "The prototype, with the Arduino code on screen"}, {"src": "images/robot-dog-3.jpg", "cap": "The 3D-printed prototype"}, {"src": "images/robot-dog-4.jpg", "cap": "Testing a single leg"}, {"src": "images/robot-dog-5.jpg", "cap": "The OnShape CAD model"}], "mini-projects": [], "photography": []};
-/* PHOTOGRAPHY: add your own with MEDIA.photography=[{src:'images/photo-1.jpg',cap:'Milky Way'}]; */
-var home=document.getElementById('home'),pv=document.getElementById('proj'),sy=0,TT='Naveen Kumar Kumaravel · Robotics';
-function media(k){var m=MEDIA[k]||[];if(!m.length)return'<div class="ph">Photos and videos coming soon</div><div class="ph">Photos and videos coming soon</div>';
+var MEDIA={"momo": [{"src": "images/momo-1.jpg", "cap": "MOMO, the robot tutor"}], "voronoi-optimization": [{"src": "images/voronoi-optimization-1.jpg", "cap": "A printed lattice sample under compression on the testing machine"}, {"src": "images/voronoi-optimization-2.jpg", "cap": "A printed Voronoi sample"}, {"src": "images/voronoi-optimization-3.jpg", "cap": "A printed test specimen"}, {"src": "images/voronoi-optimization-4.jpg", "cap": "Specimen set up for a compression test"}, {"src": "images/voronoi-optimization-5.jpg", "cap": "A larger print with its tree supports still attached"}], "robot-arm": [{"src": "images/robot-arm-1.jpg", "cap": "The assembled 6-DOF arm, wired up to the Arduino"}, {"src": "images/robot-arm-2.jpg", "cap": "Mid-build: base, gears and gripper parts on the bench"}], "soft-gripper": [{"src": "images/soft-gripper-1.jpg", "cap": "Sketch of the bellows geometry"}, {"src": "images/soft-gripper-2.jpg", "cap": "A printed gripper part during post-processing"}, {"src": "images/soft-gripper-3.jpg", "cap": "COMSOL parameter setup and optimization results"}, {"src": "images/soft-gripper-4.jpg", "cap": "von Mises stress plot of the structure in COMSOL"}], "robot-dog": [{"src": "images/robot-dog-1.jpg", "cap": "Working out the leg kinematics on the whiteboard"}, {"src": "images/robot-dog-2.jpg", "cap": "The prototype, with the Arduino code on screen"}, {"src": "images/robot-dog-3.jpg", "cap": "The 3D-printed prototype"}, {"src": "images/robot-dog-4.jpg", "cap": "Testing a single leg"}, {"src": "images/robot-dog-5.jpg", "cap": "The OnShape CAD model"}], "mini-projects": [{"src": "images/mini-projects-1.jpg", "cap": "Pick-and-place robot: a wooden arm on a wheeled chassis, with an Arduino as the brain"}, {"src": "images/mini-projects-2.jpg", "cap": "Front view, with the distance sensor under the arm"}], "photography": []};
+/* PHOTOGRAPHY: add photos inside the PG list further down (each group has a title h, a line t, and photos p). */
+var home=document.getElementById('home'),pv=document.getElementById('proj'),sy=0,TT='Naveen Kumar · Robotics';
+function media(k){var m=typeof k==='string'?(MEDIA[k]||[]):k;if(!m.length)return'<div class="ph">Photos and videos coming soon</div><div class="ph">Photos and videos coming soon</div>';
  return m.map(function(x){var c=x.cap||'';return /\.(mp4|webm)$/i.test(x.src)?'<figure><video controls preload="metadata" src="'+x.src+'"></video><figcaption>'+c+'</figcaption></figure>':'<figure><a href="'+x.src+'" target="_blank" rel="noopener"><img loading="lazy" src="'+x.src+'" alt="'+c+'"></a><figcaption>'+c+'</figcaption></figure>'}).join('')}
 function page(i){var p=P[i],rel='';
  P.forEach(function(o,j){if(j===i)return;var sh=p.g.filter(function(x){return o.g.indexOf(x)>-1});if(sh.length)rel+='<li><a href="'+U[j]+'">'+o.t+'</a> <span>shares '+sh.join(' · ')+'</span></li>'});
  pv.innerHTML='<header class="pbar"><a href="#work">← All projects</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">'+p.d+'</p><h1>'+p.t+'</h1><div class="tags">'+p.g.map(function(x){return'<i>'+x+'</i>'}).join('')+'</div><p class="lead">'+O[i]+'</p><h2>Highlights</h2><ul>'+p.b.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><h2>Gallery</h2><div class="gal">'+media(U[i].slice(1))+'</div><h2>Connected projects</h2><ul class="rel">'+rel+'</ul></main>'}
-function photo(){pv.innerHTML='<header class="pbar"><a href="#hobbies">← Back</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">Hobby</p><h1>Photography</h1><p class="lead">Stars, time-lapses and whatever else catches my eye, shot with as little equipment as I can get away with.</p><h2>Photos</h2><div class="gal">'+media('photography')+'</div></main>'}
+var PG=[{"h": "Astrophotography", "t": "The night sky, with nothing but my phone.", "p": [{"src": "images/photo-astro-1.jpg", "cap": "Stars overhead"}]}, {"h": "Skies and sunsets", "t": "Golden hour, and the colors that show up when the sun goes down.", "p": [{"src": "images/photo-sky-1.jpg", "cap": "Dusk behind the rooftops"}, {"src": "images/photo-sky-2.jpg", "cap": "Sunset on the beach, with a plane crossing the sky"}, {"src": "images/photo-sky-3.jpg", "cap": "The sky on fire"}, {"src": "images/photo-sky-4.jpg", "cap": "Blue hour meets golden light, palms in silhouette"}]}, {"h": "Nature", "t": "Light through leaves, flowers, and hills in the haze.", "p": [{"src": "images/photo-nature-1.jpg", "cap": "Hazy hills through the branches"}, {"src": "images/photo-nature-2.jpg", "cap": "Backlit leaves, hills out of focus"}, {"src": "images/photo-nature-3.jpg", "cap": "Pink flowers"}, {"src": "images/photo-nature-4.jpg", "cap": "Small purple flowers among bright leaves"}, {"src": "images/photo-nature-5.jpg", "cap": "Sunset glowing through a leaf"}]}];
+function photo(){var g=PG.map(function(x){return'<h2>'+x.h+'</h2><p class="pt">'+x.t+'</p><div class="gal">'+media(x.p)+'</div>'}).join('');
+ pv.innerHTML='<header class="pbar"><a href="#hobbies">← Back</a><b>NK</b></header><main class="pwrap"><div class="stripe"></div><p class="kicker">Hobby</p><h1>Photography</h1><p class="lead">One of my favorite hobbies. I love photography, especially nature and astrophotography, and I try to do it with as little equipment as possible, mostly just my phone.</p>'+g+'</main>'}
 function route(){var h=location.hash.slice(1),i=U.indexOf('#'+h),b=document.body;veil.classList.remove('on');
- var ph=h==='photography';if(i>-1||ph){if(!b.classList.contains('pv'))sy=scrollY;if(ph)photo();else page(i);b.classList.add('pv');home.hidden=true;pv.hidden=false;scrollTo(0,0);document.title=(ph?'Photography':P[i].t)+' · Naveen Kumar Kumaravel'}
+ var ph=h==='photography';if(i>-1||ph){if(!b.classList.contains('pv'))sy=scrollY;if(ph)photo();else page(i);b.classList.add('pv');home.hidden=true;pv.hidden=false;scrollTo(0,0);document.title=(ph?'Photography':P[i].t)+' · Naveen Kumar'}
  else{var was=b.classList.contains('pv');b.classList.remove('pv');pv.hidden=true;home.hidden=false;document.title=TT;go=-1;dispatchEvent(new Event('resize'));
   var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else if(was)scrollTo(0,sy)}}
 addEventListener('hashchange',route);route();
