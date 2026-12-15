@@ -349,7 +349,7 @@ function media(k,fig){var m=typeof k==='string'?(MEDIA[k]||[]):k;if(!m.length)re
 /* TECHNICAL REPORTS: paste a link (Drive link, or 'assets/report.pdf') between the quotes of a project. */
 function pn(i){if(i===6)return'';var q=ORD.indexOf(i),o=q<5?ORD[q+1]:-1,n=q>0?ORD[q-1]:-1;
  return'<div class="pn">'+(o>-1?'<a class="o" href="'+U[o]+'"><span class="mono">← Older</span>'+P[o].t+'</a>':'')+(n>-1?'<a class="n" href="'+U[n]+'"><span class="mono">Newer →</span>'+P[n].t+'</a>':'')+'</div>'}
-var REPORTS={'soft-gripper':'assets/IISc_Research_Report.pdf'};
+var REPORTS={'soft-gripper':'assets/IISc_Research_project_report.pdf'};
 var GITHUB={'momo':'','voronoi-optimization':'https://github.com/Naveen15-4/TopoCrush','trajectory-planning':'https://github.com/Naveen15-4/Trajectory-Planning-6DOF-Robot-Arm','robot-dog':'https://github.com/Naveen15-4/Arduino-Robot-Dog-Quadruped','robot-arm':'https://github.com/Naveen15-4/Robotic-Arm-PyFirmata'};
 var VIDEOS={'robot-arm':'https://drive.google.com/file/d/1_vWtYNRWYJmLAz50ZfHUF_piOmAfnYBo/view?usp=sharing'};
 function vid(k){return VIDEOS[k]?'<p class="rep">A short working demo is on <a href="'+VIDEOS[k]+'" target="_blank" rel="noopener">Google Drive</a>.</p>':''}
