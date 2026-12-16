@@ -162,7 +162,8 @@ nav .me,.pbar .me{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;
     <div class="ab"><div>
     <h2>About</h2>
     <p>Hi, I'm Naveen. I studied Mechanical Engineering for my undergrad and have since moved to Ann Arbor to pursue a master's in Robotics at the University of Michigan. I'm still getting used to Michigan winters.</p>
-    <p>I've always enjoyed figuring out how things work and then trying to build them. Mechanical engineering gave me a foundation in design and physical systems; through my projects, I've been moving further into controls, autonomy, and applied AI. I learn best by making things, testing them, and figuring out what to change when they don't work as expected. Outside robotics, I'm usually reading, taking photos, listening to music, or looking up something about space.</p>
+    <p>I've always enjoyed figuring out how things work and then trying to build them. Mechanical engineering gave me a foundation in design and physical systems; through my projects, I've been moving further into controls, autonomy, and applied AI. I learn best by making things, testing them, and figuring out what to change when they don't work as expected.</p>
+    <p>I chose robotics because I've always loved solving problems by making things. Robotics brings together three fields I enjoy—computer science, mechanical engineering, and electrical engineering—and that combination feels incredibly powerful. With software, mechanisms, and electronics working together, you can go from an idea to something that interacts with the real world. That mix of thinking, building, and problem-solving is what drew me in.</p>
 
     </div><div>
     <h2 id="hobbies">Hobbies</h2>
@@ -171,6 +172,7 @@ nav .me,.pbar .me{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;
       <li><b>Books.</b> I like to read: self-help, some fiction, and sci-fi.</li>
       <li><b>Video games.</b> A handful of them, played just for fun.</li>
       <li><b>Music.</b> A lot of it. There's almost always something playing.</li>
+      <li><b>Cooking.</b> Learning my way around the kitchen, one "lazy" recipe at a time.</li>
       <li><b>Photography.</b> One of my favorite hobbies. I love photography, especially nature and astrophotography, and I try to do it with as little equipment as possible, mostly just my phone. <a href="#photography" style="color:var(--accent)">See my photos →</a></li>
     </ul></div></div>
     <h2 style="margin-top:3.5rem">Background</h2>
@@ -178,7 +180,6 @@ nav .me,.pbar .me{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;
       <dt>From</dt><dd>India</dd>
       <dt>Languages</dt><dd>Tamil, English</dd>
       <dt>Education</dt><dd>MS Robotics, University of Michigan (expected May 2028). B.Tech Mechanical Engineering, minor in Automation &amp; Robotics, Amrita Vishwa Vidyapeetham (2026, 9.18/10).</dd>
-      <dt>Code</dt><dd>Python, MATLAB, C, Embedded C (Arduino, ESP32), LabVIEW</dd>
       <dt>Certifications</dt><dd>Workshop on Compliant Mechanisms (IISc), Reinforcement Learning (NPTEL, IIT Madras)</dd>
     </dl>
   </section>
@@ -186,7 +187,7 @@ nav .me,.pbar .me{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;
   <!-- ===== PROJECTS: edit text below ===== -->
   <section id="work">
     <h2>Projects</h2>
-    <p class="sub">Newer projects have larger cells; older ones are smaller. The lines connect projects that share an idea. Hover to explore, or click a cell to see the story behind it.</p>
+    <p class="sub">New projects have larger cells, older ones are smaller. Hover over to explore or click a cell to see the full story behind it.</p>
     <div class="mp"><div><div class="map"><canvas id="pm" role="img" aria-label="Interactive Voronoi map of my projects"></canvas></div><div class="chips" id="chips"></div></div><div id="panel" aria-live="polite"></div></div>
   </section>
 
@@ -247,45 +248,89 @@ size();requestAnimationFrame(frame);
 </script>
 <script>
 (function(){
+/*
+ * PROJECT DATA — easiest place to maintain the map.
+ * Add a new dated project as another object in this array.
+ * dateKey is YYYYMM (use the project's latest active month); newer projects
+ * automatically move toward the first row and receive a larger cell.
+ * Keep each g array to 3–4 concise, reusable concepts so the map stays legible.
+ * Cell drift is deliberately subtle; cell sizes are recalculated from date rank.
+ * Keep project labels and connection labels inside the canvas safe area (see draw code).
+ * Leave dateKey off undated collections such as Other mini projects.
+ */
 var P=[
-{n:['MOMO'],yr:'2026',t:'MOMO: an embodied AI tutor',d:'Sep – Dec 2026 · ROB 599 · Team of 4',x:.125,y:.26,r:30,c:[240,179,90],g:['HRI','Conversational AI','Robot interaction'],tl:['Ollama','Qwen','Speech-to-text','Text-to-speech','Arduino','Servos'],
+{n:['MOMO'],dateKey:202612,yr:'2026',t:'MOMO: an embodied AI tutor',d:'Sep – Dec 2026 · ROB 599 · Team of 4',x:.125,y:.26,r:30,c:[240,179,90],g:['HRI','LLMs & AI','Prototyping','Interaction design'],tl:['Ollama','Qwen','Speech-to-text','Text-to-speech','Arduino','Servos'],
  b:['Worked with a four-person team in ROB 599, Design of HRI, to create an embodied robot tutor. Our goal was to explore whether students would benefit from talking with a physical robot rather than relying only on a screen-based chatbot.','Built the conversational pipeline: student speech was transcribed, passed to a Qwen language model running through Ollama, and turned into a spoken response with a gesture ID.','Connected the generated gesture IDs to Arduino-controlled servos so MOMO could nod, shake its head, blink, and raise its arms.','Helped connect the tutoring dialogue with the robot’s movements and touchscreen learning visuals, and supported the user-study sessions.','We initially explored camera-based attention and expression detection, but removed it when it was not reliable enough for the interaction.']},
-{n:['Voronoi','optimization'],yr:'2025–26',t:'Optimizing Voronoi structures for energy absorption',d:'May 2025 – Aug 2026 · Undergraduate capstone · Team of 4',x:.375,y:.26,r:26,c:[111,155,255],g:['Graph neural networks','Reinforcement learning','Material modelling','Optimization'],tl:['Python','MeshGraphNets','TPU','3D printing','Simulation'],
+{n:['Voronoi','optimization'],dateKey:202608,yr:'2025–26',t:'Optimizing Voronoi structures for energy absorption',d:'May 2025 – Aug 2026 · Undergraduate capstone · Team of 4',x:.375,y:.26,r:26,c:[111,155,255],g:['Machine learning','Optimization','FEA & simulation','Prototyping'],tl:['Python','MeshGraphNets','TPU','3D printing','Simulation'],
  b:['Worked with a four-person team to develop a reusable framework for optimizing discretized structures. We used Voronoi lattices as our test case and focused on improving crush force efficiency under impact.','Generated simulation data to train a Graph Neural Network adapted from MeshGraphNets to predict the time-dependent impact behaviour of TPU structures. The aim was to avoid running a full physics simulation for every small change in seed-point locations.','Helped develop the reinforcement-learning optimization workflow, where an agent iteratively adjusted Voronoi seed points and used the GNN’s predicted performance to guide the search.','Printed optimized and baseline structures and took part in experimental impact testing. The measured force–displacement response and crush force efficiency agreed well with the predicted behaviour, supporting the framework’s usefulness.']},
-{n:['Soft','gripper'],yr:'2025',t:'Soft pneumatic gripper with internal bellows',d:'May – Jul 2025 · Research internship at IISc · Individual project',x:.875,y:.26,r:19,c:[74,201,178],g:['Compliant mechanisms','Pneumatics','Design optimization'],tl:['COMSOL','Parametric optimization','3D printing'],
+{n:['Soft','gripper'],dateKey:202507,yr:'2025',t:'Soft pneumatic gripper with internal bellows',d:'May – Jul 2025 · Research internship at IISc · Individual project',x:.875,y:.26,r:19,c:[74,201,178],g:['Optimization','FEA & simulation','Prototyping','Mechanical design'],tl:['COMSOL','Parametric optimization','3D printing'],
  b:['Started with an existing compliant gripper from IISc’s compliant mechanisms catalogue and explored whether pneumatic bellows could help close it without relying on a larger, heavier actuator.','Compared bellows positions and geometries, then carried out parametric optimization to improve the force produced at the bellows tips before integrating the design with the gripper.','The gripper achieved the intended closing motion, but the force results were more nuanced: the very flexible, monolithic construction allowed the tips to spread outward after a certain point, reducing the measured force.','The work also showed how pneumatic actuation can help reveal where deformation is taking energy within a compliant mechanism.']},
-{n:['Robot','arm'],yr:'2025',t:'A 6-DOF robotic arm with Python control',d:'Jul – Nov 2025 · Personal project',x:.625,y:.26,r:22,c:[240,128,110],g:['Robot control','Embedded systems','Prototyping'],tl:['Python','PyFirmata','Arduino','3D printing'],
+{n:['Robot','arm'],dateKey:202511,yr:'2025',t:'A 6-DOF robotic arm with Python control',d:'Jul – Nov 2025 · Personal project',x:.625,y:.26,r:22,c:[240,128,110],g:['Controls','Kinematics','Prototyping','Embedded systems'],tl:['Python','PyFirmata','Arduino','3D printing'],
  b:['Built a 3D-printed 6-DOF arm to experiment with controlling a physical manipulator. I kept the interface simple: each joint is mapped to keyboard keys, read by a Python script and passed to the Arduino through PyFirmata.','Added a home function and the ability to record a sequence of movements in the script and replay it.','The base was too lightweight: when the arm reached full extension, the whole setup could tip over. A useful reminder that the robot’s physical stability matters just as much as its control code.']},
-{n:['Trajectory','planning'],yr:'2025',t:'Trajectory planning and optimization for a 6-DOF manipulator',d:'Jan – Apr 2025 · Robot Controls course project',x:.17,y:.74,r:15,c:[170,140,250],g:['Trajectory planning','Kinematics','Optimization'],tl:['MATLAB','Robotics Toolbox','PSO','Genetic algorithm'],
+{n:['Trajectory','planning'],dateKey:202504,yr:'2025',t:'Trajectory planning and optimization for a 6-DOF manipulator',d:'Jan – Apr 2025 · Robot Controls course project',x:.17,y:.74,r:15,c:[170,140,250],g:['Controls','Kinematics','Optimization','Motion planning'],tl:['MATLAB','Robotics Toolbox','PSO','Genetic algorithm'],
  b:['Used a simulated 6-DOF manipulator in MATLAB to move between two configurations while avoiding an obstacle in its workspace. This was a simulation study, not a physical robot build.','Established a baseline with standard polynomial joint-space trajectories, then compared paths generated using Particle Swarm Optimization (PSO) and a Genetic Algorithm (GA).','PSO was more consistent across the obstacle placements and start-to-goal scenarios I tested. GA took longer and occasionally returned an invalid path, although the outcome depended on the particular setup.']},
-{n:['Robot','dog'],yr:'2024',t:'A low-cost quadruped robot dog',d:'Jun – Sep 2024 · Personal project',x:.5,y:.74,r:12,c:[150,210,110],g:['Bio-inspired robotics','Leg kinematics','Prototyping'],tl:['Onshape','PLA 3D printing','Arduino','Servo motors'],
+{n:['Robot','dog'],dateKey:202409,yr:'2024',t:'A low-cost quadruped robot dog',d:'Jun – Sep 2024 · Personal project',x:.5,y:.74,r:12,c:[150,210,110],g:['Kinematics','Controls','Prototyping','Bio-inspired design'],tl:['Onshape','PLA 3D printing','Arduino','Servo motors'],
  b:['Designed a simple, low-cost quadruped from scratch, keeping the chassis and leg parts easy to 3D-print and assemble.','Worked out the leg kinematics and a basic foot trajectory for a walking gait, then used an Arduino and hobby servos to bring the design to life.','The inexpensive servos introduced noise and inconsistent motion, so a gait that worked for one configuration did not always work for another.','The project gave me a new appreciation for bio-inspired robotics: gait design is not just about the leg equations. Centre of gravity, support points, balance, and the physical limits of each actuator all matter.']}
-,{n:['Other','mini projects'],t:'Other mini projects',d:'Various · Course and personal',x:.83,y:.74,r:13,c:[230,120,200],g:['Mechatronics','Sensors','Prototyping'],tl:['Arduino','Ultrasonic sensor','Mechanical design'],
+,{n:['Other','mini projects'],t:'Other mini projects',d:'Various · Course and personal',x:.83,y:.74,r:13,c:[230,120,200],g:['Prototyping','Mechanical design','Sensors'],tl:['Arduino','Ultrasonic sensor','Mechanical design'],
  b:['Pick-and-place robot: a small wheeled chassis with an arm that detects a nearby object using an ultrasonic sensor, picks it up, and carries it to a set location to stack it.','A course project from Introduction to Actuators and Drives, bringing together a simple mobile platform, sensing, and a pick-and-place mechanism.']}
 ];
 var N=P.length,A=P.slice();
-for(var q=0;q<0;q++)A.push({d:1,x:Math.random(),y:Math.random(),r:0,c:[111,155,255]});
 A.forEach(function(s,i){s.gr=0;s.i=i});
-var L=[];
-for(var i=0;i<N;i++)for(var j=i+1;j<N;j++){var sh=P[i].g.filter(function(k){return P[j].g.indexOf(k)>-1});if(sh.length)L.push({a:i,b:j,s:sh})}
+
+/*
+ * MAP ORGANISATION
+ * Dated projects are sorted by dateKey. The four newest occupy the first row;
+ * older work moves to the second row. The undated Other Projects collection
+ * stays anchored at the bottom-right. Add projects to P; no manual reordering
+ * or per-project sizing edits are needed.
+ */
+var dated=P.map(function(s,i){return{p:s,i:i}}).filter(function(v){return typeof v.p.dateKey==='number'});
+dated.sort(function(a,b){return b.p.dateKey-a.p.dateKey});
+var MAP_POS=new Array(N),DESKTOP_SLOTS=[[.13,.26],[.375,.26],[.625,.26],[.875,.26],[.25,.74],[.625,.74]];
+dated.forEach(function(v,rank){MAP_POS[v.i]=DESKTOP_SLOTS[rank]||[.18+(rank%3)*.32,.74]});
+P.forEach(function(s,i){if(typeof s.dateKey!=='number')MAP_POS[i]=[.86,.74]});
+
+/*
+ * CONNECTIONS
+ * Only draw a small, curated network: each project can have at most two links.
+ * A line is created only when projects share one of their 3–4 declared concepts.
+ * The shared concept label appears on hover/selection, not all at once.
+ */
+var candidates=[];
+for(var i=0;i<N;i++)for(var j=i+1;j<N;j++){
+ var sh=P[i].g.filter(function(k){return P[j].g.indexOf(k)>-1});
+ if(sh.length)candidates.push({a:i,b:j,s:sh.slice(0,2)});
+}
+candidates.sort(function(a,b){return b.s.length-a.s.length});
+var degree=new Array(N).fill(0),L=[];
+candidates.forEach(function(edge){if(degree[edge.a]>=2||degree[edge.b]>=2)return;L.push(edge);degree[edge.a]++;degree[edge.b]++});
 
 var cv=document.getElementById('pm'),cx=cv.getContext('2d');
 var W=0,H=0,go=-1,sel=0,hov=-1,t=0,vis=true,pt=false;
-var PORT=[[.27,.12],[.73,.12],[.73,.37],[.27,.37],[.27,.62],[.73,.62],[.5,.88]];
-var TA=[.28,.20,.12,.15,.09,.08,.08]; /* share of the map each project gets, newest = biggest */
+/* Desktop positions are date-ranked; on narrow screens use a compact 2-column grid. */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;layout()}
-function base(k){return pt&&k<N?PORT[k]:[A[k].x,A[k].y]}
+function base(k){if(k>=N)return[.86,.74];if(typeof P[k].dateKey!=='number')return pt?[.73,.88]:[.86,.74];if(pt){var rank=dated.findIndex(function(v){return v.i===k});return[rank%2===0?.27:.73,.12+Math.floor(rank/2)*.245]}return MAP_POS[k]||[.5,.5]}
 function polyArea(p){var s=0,n=p.length;for(var i=0;i<n;i+=2)s+=p[i]*p[(i+3)%n]-p[(i+2)%n]*p[i+1];return Math.abs(s)/2}
 function areasOf(B){return B.map(function(a,i){var p=[0,0,W,0,W,H,0,H];B.forEach(function(o,j){if(j!==i&&p.length>5)p=clip(p,2*(o.px-a.px),2*(o.py-a.py),a.px*a.px+a.py*a.py-o.px*o.px-o.py*o.py-a.w+o.w)});return p.length>5?polyArea(p)/(W*H):0})}
-/* sizes: nudge each cell's weight until it owns its target share of the map (recent = big, old = small) */
+/*
+ * CELL SIZING
+ * A smooth rank-based curve creates a visible but not exaggerated size ladder.
+ * The weights are recalculated from the date sort, so future projects naturally
+ * enter at the top of the hierarchy. Other Projects has no date and stays small.
+ */
 function layout(){pt=W<H*.85||W<560;
  var B=P.map(function(s,k){var b=base(k);return{px:b[0]*W,py:b[1]*H,w:0}});
- for(var it=0;it<120;it++){var ar=areasOf(B);B.forEach(function(b,i){b.w+=(TA[i]-ar[i])*W*H*.2});var m=Math.min.apply(null,B.map(function(b){return b.w}));B.forEach(function(b){b.w-=m})}
+ var raw=dated.map(function(v,rank){return 1/Math.pow(rank+1,.82)}),sum=raw.reduce(function(a,b){return a+b},0);
+ var targets=new Array(N);dated.forEach(function(v,rank){targets[v.i]=raw[rank]/sum*.94});
+ P.forEach(function(s,i){if(typeof s.dateKey!=='number')targets[i]=.06});
+ for(var it=0;it<180;it++){var ar=areasOf(B);B.forEach(function(b,i){b.w+=(targets[i]-ar[i])*W*H*.22});var m=Math.min.apply(null,B.map(function(b){return b.w}));B.forEach(function(b){b.w-=m})}
  B.forEach(function(b,i){P[i].fw=b.w})}
-function place(){var f=reduce?0:1,hv=.03*W*H;
+
+function place(){var f=reduce?0:1,hv=.0025*W*H;
  A.forEach(function(s,k){var b=base(k);
-  s.px=b[0]*W+Math.sin(t*.0003*(1+k*.11)+k*2)*3*f;s.py=b[1]*H+Math.cos(t*.00025*(1+k*.13)+k)*3*f;
+  var phase=t*.00045+k*1.17; s.px=b[0]*W+Math.cos(phase)*4*f;s.py=b[1]*H+Math.sin(phase)*4*f;
   s.gr+=((k<N&&k===hov?1:0)-s.gr)*.09;
   s.w=(s.fw||0)+hv*s.gr})}
 function at(x,y){var b=1e18,k=0;A.forEach(function(s,n){var d=(x-s.px)*(x-s.px)+(y-s.py)*(y-s.py)-s.w;if(d<b){b=d;k=n}});return k<N?k:-1}
@@ -309,13 +354,24 @@ function frame(ts){requestAnimationFrame(frame);if(!vis||!W)return;t=reduce?0:ts
  L.forEach(function(l){var a=P[l.a],b=P[l.b],on=l.a===act||l.b===act;if(a.ar<400||b.ar<400)return;
   cx.strokeStyle=on?'rgba(240,179,90,.85)':'rgba(154,166,194,.22)';cx.lineWidth=on?1.4:1;cx.setLineDash([4,5]);
   cx.beginPath();cx.moveTo(a.cx,a.cy);cx.lineTo(b.cx,b.cy);cx.stroke();cx.setLineDash([]);
-  if(on){var tx=l.s.join(' · '),mx2=(a.cx+b.cx)/2,my2=(a.cy+b.cy)/2,tw=cx.measureText(tx).width+14;
+  if(on){var tx=l.s.join(' · '),mx2=(a.cx+b.cx)/2,my2=(a.cy+b.cy)/2,tw=cx.measureText(tx).width+14,pad=18;
+   /* Keep connection labels fully inside the map, even for edge projects. */
+   mx2=Math.max(pad+tw/2,Math.min(W-pad-tw/2,mx2));
+   my2=Math.max(pad+10,Math.min(H-pad-10,my2));
    cx.fillStyle='rgba(20,27,45,.92)';cx.fillRect(mx2-tw/2,my2-10,tw,20);cx.fillStyle='#f0b35a';cx.fillText(tx,mx2,my2)}});
- var fs=W<520?12:15;
- P.forEach(function(s){if(s.ar<350)return;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.cx,s.cy,3.5,0,6.3);cx.fill();
-  cx.font='700 '+fs+'px "Bricolage Grotesque",sans-serif';cx.fillStyle='#fff';
-  s.n.forEach(function(ln,m){cx.fillText(ln,s.cx,s.cy+fs+4+m*(fs+2))});if(s.yr){cx.font='500 '+(fs-3)+'px "DM Sans",sans-serif';cx.fillStyle='rgba(255,255,255,.55)';cx.fillText(s.yr,s.cx,s.cy+fs+6+s.n.length*(fs+2))}})}
-var U=["#momo", "#voronoi-optimization", "#soft-gripper", "#robot-arm", "#trajectory-planning", "#robot-dog", "#mini-projects"],SM=["A four-person HRI course project exploring whether a physical robot can support students as they learn a new concept.", "A team capstone project combining a graph neural network and reinforcement learning to optimize energy-absorbing Voronoi structures.", "An individual IISc research internship project exploring pneumatic bellows as actuators for a compliant gripper.", "A personal 6-DOF arm build with keyboard control and movement recording/playback.", "A MATLAB study comparing PSO and genetic algorithms for obstacle-avoiding manipulator trajectories.", "A low-cost quadruped build that taught me how challenging real-world gait design can be.", "A small collection of course and personal builds, including a sensor-guided pick-and-place robot."];
+ var fs=W<520?12:15,pad=20;
+ P.forEach(function(s){if(s.ar<350)return;
+  /* Draw labels as a compact block and clamp the whole block to the map bounds. */
+  cx.font='700 '+fs+'px "Bricolage Grotesque",sans-serif';
+  var widths=s.n.map(function(ln){return cx.measureText(ln).width}),maxw=Math.max.apply(null,widths);
+  var lineH=fs+2,blockH=s.n.length*lineH+(s.yr?fs+1:0),lx=Math.max(pad+maxw/2,Math.min(W-pad-maxw/2,s.cx));
+  var top=Math.max(pad,Math.min(H-pad-blockH,s.cy+fs+4));
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(s.cx,s.cy,3.5,0,6.3);cx.fill();
+  cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';
+  s.n.forEach(function(ln,m){cx.fillText(ln,lx,top+lineH*(m+.5))});
+  if(s.yr){cx.font='500 '+(fs-3)+'px "DM Sans",sans-serif';cx.fillStyle='rgba(255,255,255,.65)';cx.fillText(s.yr,lx,top+s.n.length*lineH+(fs-3)/2)}})}
+/* Keep U, SM, O and MEDIA in the same project order as P above. */
+var U=["#momo", "#voronoi-optimization", "#soft-gripper", "#robot-arm", "#trajectory-planning", "#robot-dog", "#mini-projects"],SM=["A four-person HRI project exploring how an embodied AI tutor can help students learn through conversation, visuals, and gestures.", "A team capstone combining learned physics, reinforcement learning, and experimental testing to optimize energy-absorbing structures.", "An individual IISc research internship project exploring pneumatic bellows as actuators for a compliant gripper.", "A personal 6-DOF arm build with keyboard control and movement recording/playback.", "A MATLAB study comparing PSO and genetic algorithms for obstacle-avoiding manipulator trajectories.", "A low-cost quadruped build that taught me how challenging real-world gait design can be.", "A small collection of course and personal builds, including a sensor-guided pick-and-place robot."];
 function show(i){sel=i;var p=P[i];
  document.getElementById('panel').innerHTML='<h3>'+p.t+'</h3><time>'+p.d+'</time><p>'+SM[i]+'</p><a class="open" href="'+U[i]+'">Open project →</a><div class="tags">'+p.g.map(function(x){return'<i>'+x+'</i>'}).join('')+'</div>'}
 var veil=document.getElementById('veil');
@@ -340,7 +396,8 @@ var O=[
 ];
 /* ADD YOUR PHOTOS/VIDEOS HERE. Example:
    MEDIA['momo']=[{src:'images/momo-demo.jpg',cap:'First prototype'},{src:'images/momo-demo.mp4',cap:'Talking to MOMO'}]; */
-var MEDIA={"momo": [{"src": "images/momo-1.jpg", "cap": "MOMO, the robot tutor"}], "voronoi-optimization": [{"src": "images/voronoi-optimization-1.jpg", "cap": "A printed lattice sample under compression on the testing machine"}, {"src": "images/voronoi-optimization-2.jpg", "cap": "A printed Voronoi sample"}, {"src": "images/voronoi-optimization-3.jpg", "cap": "A printed test specimen"}, {"src": "images/voronoi-optimization-4.jpg", "cap": "Specimen set up for a compression test"}, {"src": "images/voronoi-optimization-5.jpg", "cap": "A larger print with its tree supports still attached"}], "robot-arm": [{"src": "images/robot-arm-1.jpg", "cap": "The assembled 6-DOF arm, wired up to the Arduino"}, {"src": "images/robot-arm-2.jpg", "cap": "Mid-build: base, gears and gripper parts on the bench"}], "soft-gripper": [{"src": "images/soft-gripper-1.jpg", "cap": "Sketch of the bellows geometry"}, {"src": "images/soft-gripper-2.jpg", "cap": "A printed gripper part during post-processing"}, {"src": "images/soft-gripper-3.jpg", "cap": "COMSOL parameter setup and optimization results"}, {"src": "images/soft-gripper-4.jpg", "cap": "von Mises stress plot of the structure in COMSOL"}], "robot-dog": [{"src": "images/robot-dog-1.jpg", "cap": "Working out the leg kinematics on the whiteboard"}, {"src": "images/robot-dog-2.jpg", "cap": "The prototype, with the Arduino code on screen"}, {"src": "images/robot-dog-3.jpg", "cap": "The 3D-printed prototype"}, {"src": "images/robot-dog-4.jpg", "cap": "Testing a single leg"}, {"src": "images/robot-dog-5.jpg", "cap": "The OnShape CAD model"}], "mini-projects": [{"src": "images/mini-projects-1.jpg", "cap": "Pick-and-place robot: a wooden arm on a wheeled chassis, with an Arduino as the brain"}, {"src": "images/mini-projects-2.jpg", "cap": "Front view, with the distance sensor under the arm"}], "photography": []};
+/* Project galleries: use relative image paths so the site works from the ZIP folder. */
+var MEDIA={"momo": [{"src": "images/momo-1.jpg", "cap": "MOMO, the robot tutor"}], "voronoi-optimization": [{"src": "images/voronoi-optimization-1.jpg", "cap": "A printed lattice sample under compression on the testing machine"}, {"src": "images/voronoi-optimization-2.jpg", "cap": "A printed Voronoi sample"}, {"src": "images/voronoi-optimization-3.jpg", "cap": "A printed test specimen"}, {"src": "images/voronoi-optimization-4.jpg", "cap": "Specimen set up for a compression test"}, {"src": "images/voronoi-optimization-5.jpg", "cap": "A larger print with its tree supports still attached"}], "robot-arm": [{"src": "images/robot-arm-1.jpg", "cap": "The assembled 6-DOF arm, wired up to the Arduino"}, {"src": "images/robot-arm-2.jpg", "cap": "Mid-build: base, gears and gripper parts on the bench"}], "trajectory-planning": [{"src": "images/trajectory-ga.webp", "cap": "GA-optimized trajectory compared with the unoptimized path around an obstacle"}, {"src": "images/trajectory-pso.webp", "cap": "PSO-optimized trajectory compared with the unoptimized path around an obstacle"}], "soft-gripper": [{"src": "images/soft-gripper-1.jpg", "cap": "Sketch of the bellows geometry"}, {"src": "images/soft-gripper-2.jpg", "cap": "A printed gripper part during post-processing"}, {"src": "images/soft-gripper-3.jpg", "cap": "COMSOL parameter setup and optimization results"}, {"src": "images/soft-gripper-4.jpg", "cap": "von Mises stress plot of the structure in COMSOL"}], "robot-dog": [{"src": "images/robot-dog-1.jpg", "cap": "Working out the leg kinematics on the whiteboard"}, {"src": "images/robot-dog-2.jpg", "cap": "The prototype, with the Arduino code on screen"}, {"src": "images/robot-dog-3.jpg", "cap": "The 3D-printed prototype"}, {"src": "images/robot-dog-4.jpg", "cap": "Testing a single leg"}, {"src": "images/robot-dog-5.jpg", "cap": "The OnShape CAD model"}], "mini-projects": [{"src": "images/mini-projects-1.jpg", "cap": "Pick-and-place robot: a wooden arm on a wheeled chassis, with an Arduino as the brain"}, {"src": "images/mini-projects-2.jpg", "cap": "Front view, with the distance sensor under the arm"}], "photography": []};
 /* PHOTOGRAPHY: add photos inside the PG list further down (each group has a title h, a line t, and photos p). */
 var home=document.getElementById('home'),pv=document.getElementById('proj'),sy=0,TT='Naveen Kumar · Robotics';
 function media(k,fig){var m=typeof k==='string'?(MEDIA[k]||[]):k;if(!m.length)return'<div class="ph">Photos and videos coming soon</div>';
